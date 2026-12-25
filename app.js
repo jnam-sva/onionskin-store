@@ -79,7 +79,7 @@ function chrome() {
   </header>`);
   document.body.insertAdjacentHTML('beforeend', `
   <footer class="footer"><div>
-    <div class="about"><b>Onionskin</b><p>A student project. Nothing here is for sale.</p></div>
+    <div class="about"><b>Onionskin</b><p>A student project. Nothing here is for sale.</p><a href="project.html">About this project</a></div>
     <ul>${CATEGORIES.map(c => `<li><a href="${shopUrl(c.id)}">${esc(c.name)}</a></li>`).join('')}</ul>
     <ul><li><a href="info.html?page=delivery">Delivery</a></li><li><a href="info.html?page=returns">Returns</a></li><li><a href="info.html?page=contact">Contact</a></li></ul>
   </div></footer>
@@ -275,6 +275,29 @@ const pages = {
     if (!i) return notFound('We could not find that page.');
     document.title = `${i.title} | Onionskin`;
     main.innerHTML = `<div class="message"><h1>${i.title}</h1>${i.text.map(t => `<p>${t}</p>`).join('')}<a class="button" href="shop.html">See all products</a></div>`;
+  },
+
+  project() {
+    const P = PROJECT, link = (href, text) => href ? `<a href="${href}">${text}</a>` : `<span>${text}</span>`;
+    const branches = [
+      { name: 'All products', href: shopUrl(), note: `Links to all ${PRODUCTS.length} products` },
+      ...CATEGORIES.map(c => ({ name: esc(c.name), href: shopUrl(c.id), items: c.items.map(id => [product(id).name, productUrl(id)]) })),
+      { name: 'Cart', href: 'cart.html', steps: true, items: [['Checkout', 'checkout.html'], ['Order confirmed']] },
+      { name: 'Help', group: true, items: Object.entries(INFO).map(([k, i]) => [i.title, `info.html?page=${k}`]) },
+    ];
+    const pageCount = 2 + CATEGORIES.length + PRODUCTS.length + 3 + Object.keys(INFO).length; // Home and All products, then cart, checkout, confirmed
+    main.innerHTML = `
+    <section class="about-project"><h1>${P.title}</h1><p>${P.intro}</p>
+      <p class="buttons"><a class="button" href="index.html">Open the store</a><a class="button outline" href="${P.figma}" target="_blank" rel="noopener">See the Figma file</a></p>
+      <nav aria-label="On this page"><a href="#site-map">Site map</a><a href="#color-palette">Color palette</a><a href="#responsive-designs">Responsive designs</a></nav></section>
+    <section class="block" id="site-map"><h2>Site map</h2><p class="lead">The store has ${pageCount} pages. Every product is two clicks or less from Home.</p>
+      <div class="map"><a class="map-home" href="index.html">Home</a><ul>${branches.map(b => `<li class="${b.steps ? 'steps' : ''}${b.group ? 'group' : ''}">${link(b.href, b.name)}${b.items ? `<ul>${b.items.map(([t, h]) => `<li>${link(h, t)}</li>`).join('')}</ul>` : `<small>${b.note}</small>`}</li>`).join('')}</ul></div>
+      <ul class="notes">${P.mapNotes.map(n => `<li>${n}</li>`).join('')}</ul></section>
+    <section class="block" id="color-palette"><h2>Color palette</h2><p class="lead">The page stays quiet, so the products bring the color.</p>
+      ${P.palette.map(g => `<h3>${g.name}</h3><p class="lead">${g.note}</p><ul class="swatches">${g.colors.map(([n, hex, use]) => `<li><i style="background:${hex}"></i><b>${n}</b><span>${hex}</span><small>${use}</small></li>`).join('')}</ul>`).join('')}</section>
+    <section class="block" id="responsive-designs"><h2>Responsive designs</h2><p class="lead">Each page was designed for desktop at 1440 pixels and for mobile at 390 pixels.</p>
+      ${P.screens.map(s => `<article class="screen"><div><h3>${s.name}</h3><p>${s.text}</p></div><div class="pair">
+        ${[['desktop', 1440, s.desktop, 1440], ['mobile', 780, s.mobile * 2, 390]].map(([d, w, h, at]) => `<figure><img src="img/project/${s.id}-${d}.jpg" alt="${s.name} page on ${d}" width="${w}" height="${h}" loading="lazy"><figcaption>${d === 'desktop' ? 'Desktop' : 'Mobile'}, ${at} px</figcaption></figure>`).join('')}</div></article>`).join('')}</section>`;
   },
 };
 function notFound(text) { main.innerHTML = `<div class="message"><h1>Not here</h1><p>${text}</p><a class="button" href="shop.html">See all products</a></div>`; }

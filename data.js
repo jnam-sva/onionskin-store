@@ -81,3 +81,32 @@ const INFO = {
   returns: { title: 'Returns', text: ['You can send back anything unused within 30 days. This is sample text for a student project.'] },
   contact: { title: 'Contact', text: ['Onionskin is a student project, so there is no shop to write to. Thank you for looking around.'] },
 };
+
+// The project page, project.html.
+const PROJECT = {
+  title: 'About this project',
+  intro: 'Onionskin is an online stationery store for people who still write by hand. It is a student project. Product photos were made with AI, and checkout does not take real payments.',
+  figma: 'https://www.figma.com/design/awR6NItg2Z8pZ2ugRKEKec/UI-UX-Fundamental',
+  mapNotes: [
+    'The header on every page opens the categories, search and the cart.',
+    'The product page shows four products that go well together, so people can move on without going back.',
+    'One line a day diary is one page, listed in both Notebooks and Planners & Tabs.',
+    'Help is a group, not a page.',
+  ],
+  palette: [
+    { name: 'Page colors', note: 'These five build every screen.', colors: [
+      ['Ink', '#25282D', 'Headings, text, icons and main buttons'], ['Gray', '#6A6E75', 'Small text and names that are not active'],
+      ['Line', '#E3E3E0', 'Thin lines between rows and sections'], ['Tile', '#F5F5F3', 'Behind product photos while they load'], ['White', '#FFFFFF', 'Page background and text on Ink']] },
+    { name: 'Product colors', note: 'These come from the products and only appear in photos.', colors: [
+      ['Blue', '#66798D', 'Envelopes, passport notebook, gel pen'], ['Stone', '#CABAA5', 'Diary cover, passport notebook'], ['Clay', '#B0674D', 'Gel pen, diary ribbon, index tabs']] },
+    { name: 'Message color', note: 'Used only when a form needs a fix.', colors: [['Error', '#9A4A36', 'Text under a field and its border']] },
+  ],
+  // Heights are the Figma frame heights.
+  screens: [
+    { id: 'home', name: 'Home', desktop: 2801, mobile: 2981, text: 'New products come first, then the categories. On mobile the text moves under the photo.' },
+    { id: 'category', name: 'Category', desktop: 1522, mobile: 1614, text: 'Products are grouped by type, so they are easy to find. The grid goes from four products in a row to two.' },
+    { id: 'product', name: 'Product', desktop: 1937, mobile: 2117, text: 'On desktop the details and the photo sit side by side. On mobile the photo comes first.' },
+    { id: 'cart', name: 'Cart', desktop: 1178, mobile: 1342, text: 'The total stays next to the products on desktop and moves under them on mobile.' },
+    { id: 'checkout', name: 'Checkout', desktop: 1388, mobile: 1458, text: 'Everything is on one page. On mobile the order becomes one line at the top, so the form starts sooner.' },
+  ],
+};
